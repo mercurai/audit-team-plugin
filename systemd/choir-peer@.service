@@ -1,0 +1,26 @@
+# choir-peer@.service — installed by audit-team-plugin
+# Use: systemctl --user enable --now choir-peer@<peer>.service
+
+[Unit]
+Description=choir audit-team peer %i
+Documentation=https://github.com/mercurai/audit-team-plugin
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=600
+StartLimitBurst=5
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+Environment=PATH=%h/.local/bin:%h/.bun/bin:/home/linuxbrew/.linuxbrew/bin:/usr/local/bin:/usr/bin:/bin
+Environment=HOME=%h
+Environment=ENABLE_PROMPT_CACHING_1H=1
+Environment=CLAUDE_CODE_SUBAGENT_MODEL=sonnet
+WorkingDirectory=%h/repos/mercurai/cc-bridge
+ExecStart=%h/repos/mercurai/cc-bridge/scripts/peer-start.sh %i
+ExecStop=/usr/bin/screen -X -S choir-%i quit
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

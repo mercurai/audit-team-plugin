@@ -1,0 +1,7 @@
+{
+  "name": "audit-team",
+  "description": "Distributable audit-team peers for choir swarms — pr-auditor, closure-auditor, merge-executor, triage-executor, triage-monitor, audit-lead, lessons-validator. Includes systemd units + peer-start.sh template.",
+  "version": "0.1.0",
+  "keywords": ["choir", "audit", "pr", "review", "swarm", "automation"],
+  "dependencies": ["mercurai-cc-vault"]
+}
